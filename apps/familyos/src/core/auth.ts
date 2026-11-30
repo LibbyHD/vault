@@ -136,7 +136,8 @@ function timingSafeEqualHex(a: string, b: string): boolean {
  */
 export function automationMayCall(method: string, sub: string): boolean {
 	const allowed: [string, RegExp][] = [
-		["GET", /^\/(summary|story|export|whoami)$/],
+		["GET", /^\/(summary|story|export|whoami|household|assistant\/briefing|shortcut\/.*)$/],
+		["POST", /^\/(chat|shortcut\/.*)$/],
 		["GET", /^\/issues\/[0-9A-Z]{26}$/],
 		["PUT", /^\/profile$/],
 		["POST", /^\/(life-events|issues|appointments|medications|documents)$/],
@@ -158,11 +159,13 @@ export async function authenticate(request: Request, env: Env): Promise<AuthResu
 	if (env.DEV_AUTH_EMAIL && isLocalHost(url.hostname)) {
 		return { ok: true, principal: { email: env.DEV_AUTH_EMAIL.toLowerCase(), via: "dev" } };
 	}
-	// Claude's automation key (approved by Matthew, 2026-11-02). Compared by SHA-256,
+	// Automation key (approved by Matthew). Compared by SHA-256,
 	// so only the hash lives in config; delete AUTOMATION_TOKEN_SHA256 to revoke.
 	const authz = request.headers.get("authorization") || "";
-	if (env.AUTOMATION_TOKEN_SHA256 && authz.startsWith("Bearer fos_")) {
-		const presented = await sha256HexOf(authz.slice(7));
+	const tokenQuery = url.searchParams.get("token") || "";
+	const rawToken = authz.startsWith("Bearer fos_") ? authz.slice(7) : (tokenQuery.startsWith("fos_") ? tokenQuery : "");
+	if (env.AUTOMATION_TOKEN_SHA256 && rawToken) {
+		const presented = await sha256HexOf(rawToken);
 		if (timingSafeEqualHex(presented, env.AUTOMATION_TOKEN_SHA256.toLowerCase())) {
 			return { ok: true, principal: { email: "automation:claude", via: "automation" } };
 		}

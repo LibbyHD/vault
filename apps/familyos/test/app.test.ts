@@ -471,3 +471,44 @@ describe("Claude automation key", () => {
 		await r.arrayBuffer();
 	});
 });
+
+describe("Libby AI & iOS Shortcuts endpoints", () => {
+	it("can query /api/chat with grounded twin knowledge and handle auto-logging", async () => {
+		await setup(C, "Callum Test");
+		await setup(F, "Finnley Test");
+		const chatRes = await SELF.fetch(`${C}/api/chat`, j({ message: "What is Callum's age?" }));
+		expect(chatRes.status).toBe(200);
+		const chatData = (await chatRes.json()) as any;
+		expect(chatData.role).toBe("assistant");
+		expect(chatData.content).toContain("Callum");
+
+		// Test auto-logging from chat
+		const logChat = await SELF.fetch(`${C}/api/chat`, j({ message: "Callum bottle 75ml" }));
+		expect(logChat.status).toBe(200);
+		const logData = (await logChat.json()) as any;
+		expect(logData.logged).toBeTruthy();
+		expect(logData.logged.parsed.volumeMl).toBe(75);
+		expect(logData.content).toContain("✅ Logged");
+	});
+
+	it("can call /api/shortcut/ask and /api/shortcut/log for iOS Siri & Action Button", async () => {
+		await setup(C, "Callum Test");
+		await setup(F, "Finnley Test");
+		const askRes = await SELF.fetch(`${C}/api/shortcut/ask?q=feed`);
+		expect(askRes.status).toBe(200);
+		expect(askRes.headers.get("content-type")).toContain("text/plain");
+		const askText = await askRes.text();
+		expect(askText).toBeTruthy();
+
+		const logRes = await SELF.fetch(`${C}/api/shortcut/log?text=Callum%20bottle%2080ml`);
+		expect(logRes.status).toBe(200);
+		expect(logRes.headers.get("content-type")).toContain("text/plain");
+		const logText = await logRes.text();
+		expect(logText).toContain("Logged feed of 80 milliliters for Callum");
+
+		const recipeRes = await SELF.fetch(`${C}/api/shortcut/recipe`);
+		expect(recipeRes.status).toBe(200);
+		const recipeData = (await recipeRes.json()) as any;
+		expect(recipeData.name).toBe("Libby iOS Assistant");
+	});
+});

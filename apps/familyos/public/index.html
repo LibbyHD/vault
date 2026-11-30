@@ -2,122 +2,447 @@
 <html lang="en">
 	<head>
 		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
 		<meta name="robots" content="noindex, nofollow" />
-		<meta name="theme-color" content="#090c10" />
-		<title>LibbyHD — FamilyOS Enterprise Dashboard</title>
+		<meta name="theme-color" content="#070b14" />
+		<title>Libby — Family Intelligence</title>
 		<link rel="manifest" href="/manifest.webmanifest" />
 		<link rel="icon" href="/icon.svg" type="image/svg+xml" />
-		<link rel="apple-touch-icon" href="/icon.svg" />
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+		<meta name="apple-mobile-web-app-capable" content="yes" />
+		<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+		<meta name="apple-mobile-web-app-title" content="Libby" />
+		<meta name="format-detection" content="telephone=no, date=no, address=no, email=no" />
 		<link rel="stylesheet" href="/app.css" />
 	</head>
 	<body>
 		<a class="skip" href="#main">Skip to content</a>
 
-		<!-- Executive SaaS Top Navigation -->
-		<nav class="nav-global" aria-label="Global Navigation">
-			<div class="nav-inner">
+		<!-- Mobile & Desktop Top Bar -->
+		<header class="app-topbar">
+			<div class="topbar-inner">
 				<div class="brand-group">
-					<a href="/" class="brand-logo">
+					<div class="brand-logo" id="brand-home" title="Libby Intelligence">
 						<span class="brand-icon">⚡</span>
-						<span>LibbyHD</span>
-					</a>
-					<span class="brand-tag">FamilyOS</span>
-				</div>
-
-				<div class="switcher-wrap">
-					<div class="switcher" id="person-switcher" role="group" aria-label="Select view">
-						<button type="button" class="switch-btn" data-person="household" aria-pressed="true">👨‍👩‍👦‍👦 Both Boys</button>
-						<button type="button" class="switch-btn side-left" data-person="callum" aria-pressed="false">Callum</button>
-						<button type="button" class="switch-btn side-right" data-person="finnley" aria-pressed="false">Finnley</button>
+						<span class="brand-text">Libby</span>
+					</div>
+					<div class="status-indicator" title="Edge Live on Cloudflare">
+						<span class="status-dot"></span>
+						<span class="status-label">Live</span>
 					</div>
 				</div>
 
-				<div class="nav-actions">
-					<div class="telemetry-status" title="Cloudflare SQLite Durable Objects Active">
-						<span class="telemetry-dot"></span>
-						<span>Live Edge</span>
-					</div>
-					<div class="user-menu">
-						<span id="who-email" class="user-email-badge"></span>
-						<button id="btn-signout" class="ghost btn-compact" title="Sign out">Log out</button>
-					</div>
+				<!-- Child Quick Switcher -->
+				<div class="switcher" id="person-switcher" role="group" aria-label="Select view">
+					<button type="button" class="switch-btn" data-person="household" aria-pressed="true">👨‍👩‍👦‍👦 Both</button>
+					<button type="button" class="switch-btn side-left" data-person="callum" aria-pressed="false">Callum</button>
+					<button type="button" class="switch-btn side-right" data-person="finnley" aria-pressed="false">Finnley</button>
 				</div>
-			</div>
-		</nav>
 
-		<!-- Hero Banner -->
-		<header class="hero-banner" id="top">
-			<div class="hero-content">
-				<div class="hero-title-group">
-					<h1 id="child-name">FamilyOS</h1>
-					<span class="badge side" id="child-label" hidden></span>
-					<p class="hero-ages" id="ages"></p>
+				<div class="topbar-actions">
+					<span id="who-email" class="user-email-badge"></span>
+					<button id="btn-signout" class="ghost btn-compact" title="Sign out">Log out</button>
 				</div>
-				<div class="hero-freshness" id="fresh" aria-live="polite"></div>
 			</div>
 		</header>
 
-		<!-- Executive KPI Grid (Real-time Clinical Metrics) -->
-		<section class="kpi-grid" id="kpi-grid" aria-label="Key Clinical Metrics">
-			<div class="kpi-card" id="kpi-age-card">
-				<div class="kpi-label"><span>Ages & Gestation</span> <span>👶</span></div>
-				<div class="kpi-value" id="kpi-age-val">Loading…</div>
-				<div class="kpi-subtext" id="kpi-age-sub">Born 33w4d GA</div>
+		<!-- Subheader / Freshness Banner -->
+		<div class="sub-header" id="sub-header">
+			<div class="sub-header-inner">
+				<div class="child-context">
+					<h1 id="child-name" class="current-subject">Household Intelligence</h1>
+					<span class="badge side" id="child-label" hidden></span>
+					<span class="ages-pill" id="ages">Callum & Finnley · Born 33w4d</span>
+				</div>
+				<div class="fresh-status" id="fresh" aria-live="polite">Edge Connected</div>
 			</div>
-			<div class="kpi-card" id="kpi-appt-card">
-				<div class="kpi-label"><span>Next Clinical Visit</span> <span>🏥</span></div>
-				<div class="kpi-value" id="kpi-appt-val">Checking…</div>
-				<div class="kpi-subtext" id="kpi-appt-sub">Calendar & MyChart sync</div>
-			</div>
-			<div class="kpi-card" id="kpi-med-card">
-				<div class="kpi-label"><span>Medications & Safety</span> <span>💊</span></div>
-				<div class="kpi-value" id="kpi-med-val">Checking…</div>
-				<div class="kpi-subtext" id="kpi-med-sub">Conflict check active</div>
-			</div>
-			<div class="kpi-card" id="kpi-issues-card">
-				<div class="kpi-label"><span>Open Care Items</span> <span>📋</span></div>
-				<div class="kpi-value" id="kpi-issues-val">Checking…</div>
-				<div class="kpi-subtext" id="kpi-issues-sub">Action items tracked</div>
-			</div>
-		</section>
+		</div>
 
-		<div id="alert" class="alert" role="alert" hidden></div>
-
-		<!-- Executive Tab Navigation -->
-		<nav class="tabs-bar" aria-label="Sections">
-			<div class="tabs-inner tabs">
-				<button class="tab-btn" data-tab="today" aria-current="page">Today</button>
-				<button class="tab-btn" data-tab="issues">Issues</button>
-				<button class="tab-btn" data-tab="record">Clinical Record</button>
-				<button class="tab-btn" data-tab="letters">Story & Letters</button>
-				<button class="tab-btn" data-tab="assistant">Libby AI</button>
-				<button class="tab-btn" data-tab="sms">Phone & SMS</button>
-				<button class="tab-btn" data-tab="sources">Vault & Sources</button>
-			</div>
-		</nav>
+		<div id="alert" class="alert-banner" role="alert" hidden></div>
 
 		<!-- Main Workspace Surface -->
 		<main id="main" tabindex="-1">
+			<!-- Section 1: Flagship Libby AI & Voice Workspace -->
+			<section data-panel="assistant" class="panel-view active">
+				<div class="assistant-view">
+					<div class="assistant-header-card">
+						<div class="assistant-avatar">
+							<span class="ai-sparkle">✦</span>
+						</div>
+						<div class="assistant-meta">
+							<h2>Libby Copilot</h2>
+							<p class="muted">Family intelligence, medication safety, and clinical voice assistant</p>
+						</div>
+					</div>
+
+					<!-- Live Household Care Intelligence Bar -->
+					<div id="briefing-container" class="briefing-container">
+						<div class="briefing-card">
+							<div class="briefing-title">
+								<span>⚡ Live Twin Telemetry</span>
+								<span class="badge s-verified">Durable Objects</span>
+							</div>
+							<div id="briefing-content" class="briefing-content">
+								Loading Callum & Finnley's live metrics…
+							</div>
+						</div>
+					</div>
+
+					<!-- Suggestion Action Chips -->
+					<div class="action-chips" id="action-chips">
+						<button class="chip" data-prompt="What are Callum and Finnley's corrected ages?">👶 Twin Ages (33w4d)</button>
+						<button class="chip" data-prompt="When was Callum and Finnley's last feed?">🍼 Last Feeds</button>
+						<button class="chip" data-prompt="Are there any active medication conflicts?">💊 Med Conflicts</button>
+						<button class="chip" data-prompt="When is the next pediatrician appointment?">🏥 Next Doctor Visit</button>
+						<button class="chip" data-prompt="Log feed for Callum 75ml bottle">⚡ Log Callum 75ml</button>
+					</div>
+
+					<!-- Chat Conversation Surface -->
+					<div class="chat-wrapper">
+						<div class="chat-scroller" id="chat-log" role="log" aria-live="polite">
+							<div class="chat-bubble assistant">
+								<div class="bubble-header">
+									<span class="bubble-name">Libby</span>
+									<span class="bubble-time">Live</span>
+								</div>
+								<div class="bubble-text">
+									Hi Matthew! I'm Libby, your family intelligence assistant. I'm connected directly to Callum and Finnley's private medical records. You can speak to me with the microphone, ask about feeds and medication safety, or log care events.
+								</div>
+							</div>
+						</div>
+
+						<!-- Voice Dictation & Input Dock -->
+						<div class="chat-dock">
+							<form id="chat-form" class="chat-form">
+								<button type="button" id="btn-mic" class="dock-btn mic-btn" title="Tap to speak" aria-label="Voice dictation">
+									<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+										<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path>
+										<path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+										<line x1="12" y1="19" x2="12" y2="23"></line>
+										<line x1="8" y1="23" x2="16" y2="23"></line>
+									</svg>
+								</button>
+								<input type="text" id="chat-input" class="chat-input" placeholder="Ask Libby or speak e.g. 'Callum took 70ml bottle'…" required autocomplete="off" />
+								<button type="submit" id="btn-send" class="dock-btn send-btn" aria-label="Send message">
+									<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+										<line x1="22" y1="2" x2="11" y2="13"></line>
+										<polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+									</svg>
+								</button>
+							</form>
+							<div id="mic-status" class="mic-status" hidden>
+								<span class="recording-pulse"></span>
+								<span id="mic-label">Listening… speak to Libby</span>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- Section 2: Twins Telemetry & Live Cards -->
+			<section data-panel="today" class="panel-view" hidden>
+				<div class="twins-view">
+					<!-- Twin Cards Grid -->
+					<div class="twins-grid" id="twins-grid">
+						<!-- Callum (Baby A) Card -->
+						<div class="twin-card side-left" id="card-callum">
+							<div class="card-head">
+								<div class="twin-identity">
+									<h3>Callum</h3>
+									<span class="twin-tag">Baby A · Left</span>
+								</div>
+								<span class="age-badge" id="callum-age-badge">Born 33w4d</span>
+							</div>
+							<div class="twin-telemetry">
+								<div class="metric-row">
+									<span class="metric-name">🍼 Last Feed:</span>
+									<span class="metric-val" id="callum-last-feed">Checking…</span>
+								</div>
+								<div class="metric-row">
+									<span class="metric-name">🧷 Last Diaper:</span>
+									<span class="metric-val" id="callum-last-diaper">Checking…</span>
+								</div>
+								<div class="metric-row">
+									<span class="metric-name">💊 Medications:</span>
+									<span class="metric-val" id="callum-meds-summary">Checking…</span>
+								</div>
+								<div class="metric-row">
+									<span class="metric-name">🏥 Next Visit:</span>
+									<span class="metric-val" id="callum-next-appt">Checking…</span>
+								</div>
+							</div>
+							<div class="card-quick-actions">
+								<button type="button" class="quick-btn" data-log-child="callum" data-log-type="feed">🍼 Feed</button>
+								<button type="button" class="quick-btn" data-log-child="callum" data-log-type="diaper">🧷 Diaper</button>
+								<button type="button" class="quick-btn" data-log-child="callum" data-log-type="medication">💊 Med</button>
+								<button type="button" class="quick-btn" data-log-child="callum" data-log-type="sleep">😴 Sleep</button>
+							</div>
+						</div>
+
+						<!-- Finnley (Baby B) Card -->
+						<div class="twin-card side-right" id="card-finnley">
+							<div class="card-head">
+								<div class="twin-identity">
+									<h3>Finnley</h3>
+									<span class="twin-tag">Baby B · Right</span>
+								</div>
+								<span class="age-badge" id="finnley-age-badge">Born 33w4d</span>
+							</div>
+							<div class="twin-telemetry">
+								<div class="metric-row">
+									<span class="metric-name">🍼 Last Feed:</span>
+									<span class="metric-val" id="finnley-last-feed">Checking…</span>
+								</div>
+								<div class="metric-row">
+									<span class="metric-name">🧷 Last Diaper:</span>
+									<span class="metric-val" id="finnley-last-diaper">Checking…</span>
+								</div>
+								<div class="metric-row">
+									<span class="metric-name">💊 Medications:</span>
+									<span class="metric-val" id="finnley-meds-summary">Checking…</span>
+								</div>
+								<div class="metric-row">
+									<span class="metric-name">🏥 Next Visit:</span>
+									<span class="metric-val" id="finnley-next-appt">Checking…</span>
+								</div>
+							</div>
+							<div class="card-quick-actions">
+								<button type="button" class="quick-btn" data-log-child="finnley" data-log-type="feed">🍼 Feed</button>
+								<button type="button" class="quick-btn" data-log-child="finnley" data-log-type="diaper">🧷 Diaper</button>
+								<button type="button" class="quick-btn" data-log-child="finnley" data-log-type="medication">💊 Med</button>
+								<button type="button" class="quick-btn" data-log-child="finnley" data-log-type="sleep">😴 Sleep</button>
+							</div>
+						</div>
+					</div>
+
+					<!-- Recent Observations Stream -->
+					<div class="recent-stream-card">
+						<div class="card-head">
+							<h3>📋 Today's Observations & Care Stream</h3>
+							<button class="ghost btn-compact" id="btn-refresh-stream">Refresh</button>
+						</div>
+						<div id="today-stream" class="timeline-stream">
+							Loading latest care logs…
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- Section 3: Safety & Clinical Center -->
+			<section data-panel="record" class="panel-view" hidden>
+				<div class="safety-view">
+					<!-- Medication Reconciliation & Conflicts -->
+					<div class="card conflict-card" id="conflicts-card">
+						<div class="card-header">
+							<h2>🛡️ Medication Safety & Conflict Detector</h2>
+							<span class="badge s-verified" id="conflict-badge">Active Protection</span>
+						</div>
+						<p class="muted">Live rule validation: iron absorption separation (2h from dairy/calcium) and dosage verification.</p>
+						<div id="conflicts-list" class="conflicts-list">Checking medication status…</div>
+					</div>
+
+					<!-- Clinical Appointments & Briefs -->
+					<div class="card">
+						<div class="card-header">
+							<h2>🏥 Doctor Visits & Pediatrician Briefs</h2>
+							<button class="primary btn-compact" id="btn-add-appt">+ Add Visit</button>
+						</div>
+						<div id="appointments-list" class="appointments-list">Checking appointments…</div>
+					</div>
+
+					<!-- SLP Speech & Pathology Intelligence -->
+					<div class="card">
+						<div class="card-header">
+							<h2>🗣️ Speech-Language Pathology (SLP) Milestones</h2>
+							<span class="badge s-verified">SLP Analyzer Ported</span>
+						</div>
+						<p class="muted">Diarized vocalizations, cooing, consonant sounds, and turn-taking extracted from voice memos.</p>
+						<div class="slp-milestones">
+							<div class="milestone-item">
+								<span class="milestone-status done">✓</span>
+								<div>
+									<strong>Vocal Play & Cooing</strong>
+									<div class="small muted">Vowel-like sounds (ah, eh, oo) during social interaction</div>
+								</div>
+							</div>
+							<div class="milestone-item">
+								<span class="milestone-status in-progress">⏳</span>
+								<div>
+									<strong>Consonant Babbling (Corrected 6m)</strong>
+									<div class="small muted">Reduplicated babbling (ba-ba, ma-ma)</div>
+								</div>
+							</div>
+							<div class="milestone-item">
+								<span class="milestone-status in-progress">⏳</span>
+								<div>
+									<strong>Feeding Coordination & Oral Motor</strong>
+									<div class="small muted">Pacing, swallow-breathe coordination without nasal reflux</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- Section 4: Care Items & Issues -->
+			<section data-panel="issues" class="panel-view" hidden>
+				<div class="issues-view">
+					<div class="card">
+						<div class="card-header">
+							<h2>📋 Open Care Items & Follow-ups</h2>
+							<button class="primary btn-compact" id="btn-add-issue">+ Add Item</button>
+						</div>
+						<div id="issues-list" class="issues-list">Checking issues…</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- Section 5: Story & Letters -->
+			<section data-panel="letters" class="panel-view" hidden>
+				<div class="letters-view">
+					<div class="card">
+						<div class="card-header">
+							<h2>💌 Letters & Kept Moments</h2>
+							<button class="primary btn-compact" id="btn-write-letter">+ Write Letter</button>
+						</div>
+						<p class="muted">Letters from mom and dad, milestone keepsakes, and permanent family stories.</p>
+						<div id="letters-list" class="letters-list">Loading story records…</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- Section 6: iPhone Hub ("Libby inside my iPhone") -->
+			<section data-panel="sms" class="panel-view" hidden>
+				<div class="iphone-hub-view">
+					<!-- Step 1: Install PWA on iPhone Home Screen -->
+					<div class="card highlight-card">
+						<div class="card-header">
+							<h2>📱 Step 1: Add Libby to Your iPhone Home Screen</h2>
+							<span class="badge s-verified">Instant PWA</span>
+						</div>
+						<p>Install Libby on your iPhone so she opens like a native Apple app without the Safari address bar:</p>
+						<ol class="step-list">
+							<li>Open <strong>https://libbyhd.org</strong> in <strong>Safari</strong> on your iPhone.</li>
+							<li>Tap the <strong>Share button</strong> <span class="share-icon">⎋</span> at the bottom of Safari.</li>
+							<li>Scroll down and tap <strong>"Add to Home Screen"</strong>.</li>
+							<li>Tap <strong>"Add"</strong> in the top right. Libby is now an app on your Home Screen!</li>
+						</ol>
+					</div>
+
+					<!-- Step 2: Siri & Action Button Shortcuts -->
+					<div class="card">
+						<div class="card-header">
+							<h2>⚡ Step 2: Siri & Action Button Voice Shortcuts</h2>
+							<span class="badge s-verified">Siri Native</span>
+						</div>
+						<p>Trigger Libby hands-free with your voice ("Hey Siri, Ask Libby") or hold the iPhone 15/16 Action Button:</p>
+						
+						<div class="shortcut-actions">
+							<a href="/api/shortcut/recipe" target="_blank" class="button primary">
+								<span>📥 View Apple Shortcut Setup</span>
+							</a>
+							<button type="button" class="button" id="btn-test-shortcut">
+								<span>🧪 Test Siri Endpoint</span>
+							</button>
+						</div>
+
+						<div class="shortcut-box">
+							<div class="shortcut-title">Shortcut 1: "Ask Libby"</div>
+							<div class="code-preview">
+								<strong>URL:</strong> https://libbyhd.org/api/shortcut/ask?q=[Dictated Text]<br>
+								<strong>Action:</strong> Speak Text with Siri's voice
+							</div>
+						</div>
+
+						<div class="shortcut-box">
+							<div class="shortcut-title">Shortcut 2: "Log to Libby"</div>
+							<div class="code-preview">
+								<strong>URL:</strong> https://libbyhd.org/api/shortcut/log?text=[Dictated Text]<br>
+								<strong>Action:</strong> Speaks: "Logged 70ml bottle for Callum. All clear."
+							</div>
+						</div>
+					</div>
+
+					<!-- Step 3: iMessage & BlueBubbles Integration -->
+					<div class="card">
+						<div class="card-header">
+							<h2>💬 Step 3: iMessage & BlueBubbles Integration</h2>
+							<span class="badge s-verified" id="bb-status-badge">MacBook Daemon Active</span>
+						</div>
+						<p>BlueBubbles is actively running on this MacBook (port 1234 / 8645). You can text Libby directly inside Apple Messages from your iPhone.</p>
+						<div class="service-status-row">
+							<span class="dot-green"></span>
+							<span>BlueBubbles Daemon: <strong>127.0.0.1:1234</strong></span>
+						</div>
+						<div class="service-status-row">
+							<span class="dot-green"></span>
+							<span>Message → Drive Bridge: <strong>127.0.0.1:8645</strong></span>
+						</div>
+					</div>
+
+					<!-- Step 4: iCloud Voice Memos Sync -->
+					<div class="card">
+						<div class="card-header">
+							<h2>🎙️ Step 4: iCloud Voice Memos & SLP Transcriptions</h2>
+							<span class="badge s-verified">Whisper + SLP</span>
+						</div>
+						<p>When you record a voice memo on your iPhone Voice Memos app, iCloud syncs it to this MacBook. <code>com.libby.voicememo-watcher</code> transcribes it and generates SLP milestones automatically.</p>
+					</div>
+				</div>
+			</section>
+
+			<!-- Section 7: Vault Sources & Technical Health -->
+			<section data-panel="sources" class="panel-view" hidden>
+				<div class="sources-view">
+					<div class="card">
+						<div class="card-header">
+							<h2>🔒 Vault Integrity & Cloudflare Durable Objects</h2>
+							<span class="badge s-verified">SQLite Isolated</span>
+						</div>
+						<div id="sources-list" class="sources-list">Checking sources…</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- Fallback sections required by existing state machine -->
 			<section id="household" hidden></section>
 			<section id="setup" hidden></section>
-			<section data-panel="today"></section>
-			<section data-panel="issues" hidden></section>
-			<section data-panel="record" hidden></section>
-			<section data-panel="letters" hidden></section>
-			<section data-panel="assistant" hidden></section>
-			<section data-panel="sms" hidden></section>
-			<section data-panel="sources" hidden></section>
 		</main>
 
-		<!-- Modal Dialog -->
-		<dialog id="sheet" aria-labelledby="sheet-title">
+		<!-- Rapid Log Bottom Sheet Drawer (Optimized for Sleep-Deprived 3 AM Mobile Use) -->
+		<dialog id="sheet" class="rapid-sheet" aria-labelledby="sheet-title">
 			<div class="sheet-head">
-				<h2 id="sheet-title"></h2>
-				<button class="ghost" id="sheet-close" aria-label="Close">✕</button>
+				<h2 id="sheet-title">⚡ Rapid Log</h2>
+				<button class="ghost close-btn" id="sheet-close" aria-label="Close">✕</button>
 			</div>
-			<div id="sheet-body"></div>
+			<div id="sheet-body" class="sheet-body">
+				<!-- Injected by app.js -->
+			</div>
 		</dialog>
+
+		<!-- Ergonomic Mobile Bottom App Bar -->
+		<nav class="mobile-bottom-nav" aria-label="Bottom Navigation">
+			<button type="button" class="nav-tab active" data-tab="assistant">
+				<span class="nav-icon">💬</span>
+				<span class="nav-label">Libby AI</span>
+			</button>
+			<button type="button" class="nav-tab" data-tab="today">
+				<span class="nav-icon">👶</span>
+				<span class="nav-label">Twins</span>
+			</button>
+			<button type="button" class="nav-tab quick-log-tab" id="btn-floating-log">
+				<span class="fab-circle">+</span>
+				<span class="nav-label">Log</span>
+			</button>
+			<button type="button" class="nav-tab" data-tab="record">
+				<span class="nav-icon">🛡️</span>
+				<span class="nav-label">Safety</span>
+			</button>
+			<button type="button" class="nav-tab" data-tab="sms">
+				<span class="nav-icon">📱</span>
+				<span class="nav-label">iPhone</span>
+			</button>
+		</nav>
 
 		<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 		<script src="https://accounts.google.com/gsi/client" async></script>

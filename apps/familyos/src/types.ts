@@ -3,6 +3,7 @@ import type { PersonVault } from "./storage/person-vault";
 export interface Env {
 	ASSETS: Fetcher;
 	PERSON_VAULT: DurableObjectNamespace<PersonVault>;
+	AI?: any;
 	/** JSON: {"callum.libbyhd.org":"callum", ...}. Host -> person key. */
 	HOST_PERSON_MAP: string;
 	/** JSON: {"hosts":["familyos.libbyhd.org"],"members":[{"person":"callum","host":"callum.libbyhd.org"},...]} (members left → right) */

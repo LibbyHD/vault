@@ -12,10 +12,11 @@
 	"preview_urls": false,
 	"assets": { "binding": "ASSETS", "directory": "./public", "run_worker_first": true },
 	"durable_objects": { "bindings": [{ "name": "PERSON_VAULT", "class_name": "PersonVault" }] },
+	"ai": { "binding": "AI" },
 	"migrations": [{ "tag": "v1", "new_sqlite_classes": ["PersonVault"] }],
 	"vars": {
 		"HOST_PERSON_MAP": "{}",
 		"HOUSEHOLD": "{}",
-		"APP_VERSION": "0.4.0"
+		"APP_VERSION": "0.7.0"
 	}
 }
